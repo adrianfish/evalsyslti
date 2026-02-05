@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: evalsys-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: evalsys
+  template:
+    metadata:
+      labels:
+        app: evalsys
+    spec:
+      containers:
+        - name: evalsys
+          image: 'adrianfish/evalsys:latest'
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: evalsys-service
+spec:
+  selector:
+    app: evalsys
+  type: ClusterIP
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080

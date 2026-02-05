@@ -2,6 +2,7 @@ package main
 
 import (
     "log"
+    "io"
     "net/http"
     
     "github.com/adrianfish/evalsys/lti"
@@ -24,6 +25,10 @@ func main() {
     )
     
     // Register routes
+	http.HandleFunc("/", func (w http.ResponseWriter,  r  *http.Request) {
+		io.WriteString(w, "<html><body>EVALSYS</body></html>\n")
+	})
+
     http.HandleFunc("/lti/register", regHandler.HandleDynamicRegistration)
     http.Handle("/.well-known/jwks.json", jwksHandler)
     

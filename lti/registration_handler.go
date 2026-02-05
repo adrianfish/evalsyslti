@@ -7,6 +7,8 @@ import (
     "io"
     "net/http"
     "strings"
+	"time"
+	"log"
 )
 
 type RegistrationHandler struct {
@@ -31,6 +33,7 @@ func NewRegistrationHandler(baseURL, publicJWKSURL string, storage RegistrationS
 
 // HandleDynamicRegistration handles the dynamic registration flow
 func (h *RegistrationHandler) HandleDynamicRegistration(w http.ResponseWriter, r *http.Request) {
+	log.Println("HandleDynamicRegistration")
     ctx := r.Context()
     
     // Step 1: Extract registration token and OpenID configuration URL
